@@ -29,4 +29,6 @@ model Game {
   priceCents Int        // 0 = gratuit
   platforms  Platform[]
   genres     String[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @default(now()) @updatedAt
 }
