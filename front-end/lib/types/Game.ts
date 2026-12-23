@@ -19,4 +19,5 @@ type Game = {
   updatedAt: Date;
 };
 
-export default Game;
+export { Platform };
+export type { Game };
