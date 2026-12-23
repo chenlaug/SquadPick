@@ -57,3 +57,10 @@ pids
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# prisma generated files
+/src/generated/prisma
+/prisma/generated/prisma
+
+# prisma seed file
+/prisma/seed.mjs
