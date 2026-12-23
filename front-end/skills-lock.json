@@ -1,10 +1,24 @@
 {
   "skills": {
+    "formisch": {
+      "commit": "ea150d8fc3a856801256308b3a83ed79cb3ff3a4",
+      "computedHash": "eaba41ef4fc50162e7552d9463561847c4f8427519af1a4343d53b33513246fe",
+      "skillPath": "skills/formisch/SKILL.md",
+      "source": "open-circle/agent-skills",
+      "sourceType": "github"
+    },
     "shadcn": {
       "commit": "b37b8de86abf8da35698ac8a0249118959330ed6",
       "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
       "skillPath": "skills/shadcn/SKILL.md",
       "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "valibot": {
+      "commit": "ea150d8fc3a856801256308b3a83ed79cb3ff3a4",
+      "computedHash": "5792dc3f1fe0d09b69be700a75b3ea643ce7ed97fba659082f5da2f7f024ea12",
+      "skillPath": "skills/valibot/SKILL.md",
+      "source": "open-circle/agent-skills",
       "sourceType": "github"
     }
   },
