@@ -1,0 +1,10 @@
+{
+  "skillOverrides": {
+    "prisma-compute": "off",
+    "prisma-mongodb-upgrade": "off",
+    "prisma-driver-adapter-implementation": "off",
+    "prisma-upgrade-v7": "off",
+    "prisma-database-setup": "off",
+    "prisma-postgres": "off"
+  }
+}
