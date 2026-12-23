@@ -31,4 +31,16 @@ model Game {
   genres     String[]
   createdAt  DateTime   @default(now())
   updatedAt  DateTime   @default(now()) @updatedAt
+  Rooms Room[]
+}
+
+model Room {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  playerCount     Int
+  platform  Platform
+  maxPrice Float
+  genres   String[]
+  createdAt DateTime @default(now())
+  games Game[]
 }
