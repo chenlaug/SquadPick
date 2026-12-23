@@ -10,6 +10,7 @@ export default function GameCard({ game }: { game: Game }) {
         alt={game.name}
         width={200}
         height={200}
+        loading="eager"
       />
       <p>
         player range: {game.minPlayers} - {game.maxPlayers}
