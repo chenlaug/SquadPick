@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import GameCard from "@/components/Card/gameCard";
 import { createGame } from "../fixtures/game";
 
-// next/image réécrit src en /_next/image?url=<image d'origine>&w=...
 const getImageUrl = (name: string) => {
   const src = screen.getByRole("img", { name }).getAttribute("src") ?? "";
   return new URL(src, "http://localhost").searchParams.get("url");
@@ -13,7 +12,6 @@ describe("GameCard", () => {
   it("affiche les informations du jeu", () => {
     render(<GameCard game={createGame()} />);
 
-    // getByText lève une erreur si le texte est absent.
     expect(screen.getByText("Name: Overcooked")).toBeDefined();
     expect(screen.getByText("player range: 1 - 4")).toBeDefined();
     expect(screen.getByText("Platforms: PC, SWITCH")).toBeDefined();

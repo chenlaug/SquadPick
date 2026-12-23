@@ -6,7 +6,6 @@ import { createGame } from "../fixtures/game";
 
 vi.mock("@/lib/Api/Game/getGame", () => ({ default: vi.fn() }));
 
-// Page est un Server Component async : on l'attend avant de rendre son résultat.
 const renderPage = async () => render(await Page());
 
 describe("Page", () => {

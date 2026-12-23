@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-// L'URL de base est lue à l'import du module : on le recharge à chaque test.
 const loadFetcher = async () => (await import("@/lib/Api/fetch")).default;
 
 const mockFetch = (response: Response) => {
