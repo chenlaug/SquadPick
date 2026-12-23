@@ -7,7 +7,7 @@ import { randomBytes } from 'crypto';
 export class RoomService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(roomData: CreateRoomDto): Promise<String> {
+  async create(roomData: CreateRoomDto): Promise<string> {
     const code = this.generateRoomCode();
     await this.prisma.room.create({
       data: {

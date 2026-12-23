@@ -7,7 +7,7 @@ export class RoomController {
   constructor(private readonly roomService: RoomService) {}
 
   @Post('')
-  async createRoom(@Body() roomData: CreateRoomDto): Promise<String> {
+  async createRoom(@Body() roomData: CreateRoomDto): Promise<string> {
     return await this.roomService.create(roomData);
   }
 }
