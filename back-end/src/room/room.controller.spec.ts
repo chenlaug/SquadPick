@@ -37,7 +37,7 @@ describe('RoomController', () => {
 
       const result = await controller.createRoom(mockRoomData);
 
-      expect(result).toBe(mockRoomCode);
+      expect(result).toEqual({ code: mockRoomCode });
       expect(roomServiceMock.create).toHaveBeenCalledWith(mockRoomData);
     });
   });
