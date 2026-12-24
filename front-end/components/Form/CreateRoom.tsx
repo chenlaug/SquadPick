@@ -25,11 +25,12 @@ import {
   setErrors,
   useForm,
 } from "@formisch/react";
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import * as v from "valibot";
 
 import { Button } from "@/components/ui/button";
 import type { SubmitHandler } from "@formisch/react";
+import { useRouter } from "next/navigation";
 
 const platformItems = [
   { value: Platform.PC, label: "PC" },
@@ -84,7 +85,8 @@ function FormRow({ id, label, errors, children }: FormRowProps) {
 }
 
 export default function CreateRoom() {
-  const [roomCode, setRoomCode] = useState<string | null>(null);
+  const router = useRouter();
+
   const roomForm = useForm({
     schema: createRoomSchema,
     initialInput: {
@@ -95,13 +97,10 @@ export default function CreateRoom() {
     },
   });
 
-  const handleSubmit: SubmitHandler<typeof createRoomSchema> = async (
-    room,
-  ) => {
-    setRoomCode(null);
+  const handleSubmit: SubmitHandler<typeof createRoomSchema> = async (room) => {
     try {
       const { code } = await postRoom(room);
-      setRoomCode(code);
+      router.push(`/room/${code}`);
     } catch (error) {
       console.error("Erreur dans postRoom :", error);
       setErrors(roomForm, {
@@ -200,10 +199,7 @@ export default function CreateRoom() {
           )}
         </FormischField>
 
-        <FieldError
-          errors={roomForm.errors?.map((message) => ({ message }))}
-        />
-        {roomCode && <p role="status">Room created! Code: {roomCode}</p>}
+        <FieldError errors={roomForm.errors?.map((message) => ({ message }))} />
 
         <Button type="submit" disabled={roomForm.isSubmitting}>
           Create Room
