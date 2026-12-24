@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import CreateRoomDto from './DTO/CreateRoomDto.js';
 import { RoomService } from './room.service.js';
 
@@ -10,5 +10,10 @@ export class RoomController {
   async createRoom(@Body() roomData: CreateRoomDto): Promise<{ code: string }> {
     const code = await this.roomService.create(roomData);
     return { code };
+  }
+
+  @Get(':code')
+  async findOne(@Param('code') code: string) {
+    return await this.roomService.findByCode(code);
   }
 }

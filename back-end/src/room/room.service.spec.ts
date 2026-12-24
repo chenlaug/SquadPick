@@ -1,7 +1,8 @@
+import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-import { RoomService } from './room.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import CreateRoomDto from './DTO/CreateRoomDto.js';
+import { RoomService } from './room.service.js';
 
 describe('RoomService', () => {
   let service: RoomService;
@@ -9,6 +10,7 @@ describe('RoomService', () => {
   const prismaMock = {
     room: {
       create: vi.fn(),
+      findUnique: vi.fn(),
     },
   };
 
@@ -64,6 +66,37 @@ describe('RoomService', () => {
 
       await expect(service.create(mockRoomData)).rejects.toThrow(
         'Failed to create room',
+      );
+    });
+  });
+
+  describe('findByCode', () => {
+    it('should return the room matching the code', async () => {
+      const mockRoom = {
+        id: 'room-1',
+        code: '5F54C957AB807EBE',
+        playerCount: 4,
+        platform: 'PC',
+        maxPrice: 5,
+        genres: ['Action', 'Adventure'],
+        createdAt: new Date('2026-12-24'),
+      };
+
+      prismaMock.room.findUnique.mockResolvedValue(mockRoom);
+
+      const result = await service.findByCode('5f54c957ab807ebe');
+
+      expect(result).toEqual(mockRoom);
+      expect(prismaMock.room.findUnique).toHaveBeenCalledWith({
+        where: { code: '5F54C957AB807EBE' },
+      });
+    });
+
+    it('should throw a NotFoundException if the room does not exist', async () => {
+      prismaMock.room.findUnique.mockResolvedValue(null);
+
+      await expect(service.findByCode('UNKNOWN')).rejects.toThrow(
+        NotFoundException,
       );
     });
   });

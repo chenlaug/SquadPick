@@ -1,7 +1,8 @@
-import { Body, Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { randomBytes } from 'crypto';
+import { Room } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import CreateRoomDto from './DTO/CreateRoomDto.js';
-import { randomBytes } from 'crypto';
 
 @Injectable()
 export class RoomService {
@@ -20,6 +21,16 @@ export class RoomService {
     });
 
     return code;
+  }
+
+  async findByCode(code: string): Promise<Room> {
+    const room = await this.prisma.room.findUnique({
+      where: { code: code.toUpperCase() },
+    });
+    if (!room) {
+      throw new NotFoundException('Room not found');
+    }
+    return room;
   }
 
   // methode to generate a random room code 16 caracters long
