@@ -43,4 +43,12 @@ model Room {
   genres   String[]
   createdAt DateTime @default(now())
   games Game[]
+  player Player[]
+}
+
+model Player {
+  id String @id @default(cuid())
+  pseudo String
+  roomId String
+  room   Room   @relation(fields: [roomId], references: [id])
 }
