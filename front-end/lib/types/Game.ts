@@ -1,9 +1,9 @@
 enum Platform {
-  PC,
-  PLAYSTATION,
-  XBOX,
-  SWITCH,
-  MOBILE,
+  PC = "PC",
+  PLAYSTATION = "PLAYSTATION",
+  XBOX = "XBOX",
+  SWITCH = "SWITCH",
+  MOBILE = "MOBILE",
 }
 
 type Game = {

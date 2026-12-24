@@ -1,5 +1,5 @@
 import fetcher from "@/lib/Api/fetch";
-import Game from "@/lib/types/Game";
+import type { Game } from "@/lib/types/Game";
 import { cacheLife, cacheTag } from "next/cache";
 
 const getGame = async (): Promise<Game[] | null> => {
