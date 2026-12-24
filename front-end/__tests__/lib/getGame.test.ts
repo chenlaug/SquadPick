@@ -1,7 +1,7 @@
-import { cacheLife, cacheTag } from "next/cache";
-import { beforeEach, describe, expect, it, vi } from "vitest";
 import fetcher from "@/lib/Api/fetch";
 import getGame from "@/lib/Api/Game/getGame";
+import { cacheLife, cacheTag } from "next/cache";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createGame } from "../fixtures/game";
 
 vi.mock("@/lib/Api/fetch", () => ({ default: vi.fn() }));
@@ -17,7 +17,7 @@ describe("getGame", () => {
     vi.mocked(fetcher).mockResolvedValue(games);
 
     await expect(getGame()).resolves.toEqual(games);
-    expect(fetcher).toHaveBeenCalledExactlyOnceWith("games");
+    expect(fetcher).toHaveBeenCalledExactlyOnceWith("game");
   });
 
   it("configure le cache avec le tag game pour quelques heures", async () => {
