@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { PrismaService } from '../prisma/prisma.service.js';
 import CreateRoomDto from './DTO/CreateRoomDto.js';
@@ -12,9 +12,13 @@ describe('RoomService', () => {
       create: vi.fn(),
       findUnique: vi.fn(),
     },
+    player: {
+      create: vi.fn(),
+    },
   };
 
   beforeEach(async () => {
+    vi.clearAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         RoomService,
@@ -80,6 +84,7 @@ describe('RoomService', () => {
         maxPrice: 5,
         genres: ['Action', 'Adventure'],
         createdAt: new Date('2026-12-24'),
+        player: [],
       };
 
       prismaMock.room.findUnique.mockResolvedValue(mockRoom);
@@ -89,6 +94,7 @@ describe('RoomService', () => {
       expect(result).toEqual(mockRoom);
       expect(prismaMock.room.findUnique).toHaveBeenCalledWith({
         where: { code: '5F54C957AB807EBE' },
+        include: { player: true },
       });
     });
 
@@ -98,6 +104,38 @@ describe('RoomService', () => {
       await expect(service.findByCode('UNKNOWN')).rejects.toThrow(
         NotFoundException,
       );
+    });
+  });
+
+  describe('joinRoom', () => {
+    it('should add the player when there is a free slot', async () => {
+      const mockPlayer = { id: 'player-2', pseudo: 'Bob', roomId: 'room-1' };
+      prismaMock.room.findUnique.mockResolvedValue({
+        id: 'room-1',
+        playerCount: 2,
+        player: [{ id: 'player-1', pseudo: 'Alice', roomId: 'room-1' }],
+      });
+      prismaMock.player.create.mockResolvedValue(mockPlayer);
+
+      const result = await service.joinRoom('ABC', { pseudo: 'Bob' });
+
+      expect(result).toEqual(mockPlayer);
+      expect(prismaMock.player.create).toHaveBeenCalledWith({
+        data: { pseudo: 'Bob', roomId: 'room-1' },
+      });
+    });
+
+    it('should throw a ConflictException if the room is full', async () => {
+      prismaMock.room.findUnique.mockResolvedValue({
+        id: 'room-1',
+        playerCount: 1,
+        player: [{ id: 'player-1', pseudo: 'Alice', roomId: 'room-1' }],
+      });
+
+      await expect(
+        service.joinRoom('ABC', { pseudo: 'Bob' }),
+      ).rejects.toThrow(ConflictException);
+      expect(prismaMock.player.create).not.toHaveBeenCalled();
     });
   });
 });

@@ -1,4 +1,4 @@
-import { NotFoundException } from '@nestjs/common';
+import { ConflictException, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { RoomController } from './room.controller.js';
 import CreateRoomDto from './DTO/CreateRoomDto.js';
@@ -10,6 +10,7 @@ describe('RoomController', () => {
   const roomServiceMock = {
     create: vi.fn(),
     findByCode: vi.fn(),
+    joinRoom: vi.fn(),
   };
 
   beforeEach(async () => {
@@ -70,6 +71,42 @@ describe('RoomController', () => {
       );
 
       await expect(controller.findOne('UNKNOWN')).rejects.toThrow(
+        NotFoundException,
+      );
+    });
+  });
+
+  describe('joinRoom', () => {
+    const roomCode = '5F54C957AB807EBE';
+    const body = { pseudo: 'Bob' };
+
+    it('should add the player to the room and return it', async () => {
+      const mockPlayer = { id: 'player-1', pseudo: 'Bob', roomId: 'room-1' };
+
+      roomServiceMock.joinRoom.mockResolvedValue(mockPlayer);
+
+      const result = await controller.joinRoom(roomCode, body);
+
+      expect(result).toEqual(mockPlayer);
+      expect(roomServiceMock.joinRoom).toHaveBeenCalledWith(roomCode, body);
+    });
+
+    it('should propagate the ConflictException if the room is full', async () => {
+      roomServiceMock.joinRoom.mockRejectedValue(
+        new ConflictException('Room is full'),
+      );
+
+      await expect(controller.joinRoom(roomCode, body)).rejects.toThrow(
+        ConflictException,
+      );
+    });
+
+    it('should propagate the NotFoundException if the room does not exist', async () => {
+      roomServiceMock.joinRoom.mockRejectedValue(
+        new NotFoundException('Room not found'),
+      );
+
+      await expect(controller.joinRoom('UNKNOWN', body)).rejects.toThrow(
         NotFoundException,
       );
     });
