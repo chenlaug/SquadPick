@@ -1,4 +1,6 @@
 import { CopyButton } from "@/components/Button/CopyButton";
+import getRoom from "@/lib/Api/Room/getRoom";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 type Props = {
@@ -17,11 +19,13 @@ export default function Page({ params }: Props) {
 
 async function RoomContent({ params }: Props) {
   const { code } = await params;
+  const room = await getRoom(code);
+  if (!room) notFound();
 
   return (
     <div>
-      <h1>Room : {code}</h1>
-      <CopyButton value={code} />
+      <h1>Room : {room.code}</h1>
+      <CopyButton value={room.code} />
     </div>
   );
 }

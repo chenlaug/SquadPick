@@ -10,5 +10,13 @@ type CreateRoomBody = {
 type CreatedRoom = {
   code: string;
 };
-
-export type { CreateRoomBody, CreatedRoom };
+// TODO MODIFER
+type Room = {
+  id: string;
+  code: string;
+  playerCount: number;
+  platform: Platform;
+  maxPrice: number;
+  genres: string[];
+};
+export type { CreatedRoom, CreateRoomBody, Room };
