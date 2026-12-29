@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { randomBytes } from 'crypto';
-import { Player, Prisma } from '../generated/prisma/client.js';
+import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import CreateRoomDto from './DTO/CreateRoomDto.js';
 import { JoinRoomDto } from './DTO/JoinRoomDto.js';
@@ -44,16 +44,17 @@ export class RoomService {
     return room;
   }
 
-  async joinRoom(code: string, { pseudo }: JoinRoomDto): Promise<Player> {
+  async joinRoom(code: string, { pseudo }: JoinRoomDto): Promise<string> {
     const room = await this.findByCode(code);
 
     if (room.player.length >= room.playerCount) {
       throw new ConflictException('Room is full');
     }
-
-    return this.prisma.player.create({
+    await this.prisma.player.create({
       data: { pseudo, roomId: room.id },
     });
+
+    return room.code;
   }
 
   // methode to generate a random room code 16 caracters long

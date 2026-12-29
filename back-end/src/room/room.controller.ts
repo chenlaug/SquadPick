@@ -9,8 +9,7 @@ export class RoomController {
 
   @Post('')
   async createRoom(@Body() roomData: CreateRoomDto): Promise<{ code: string }> {
-    const code = await this.roomService.create(roomData);
-    return { code };
+    return { code: await this.roomService.create(roomData) };
   }
 
   @Get(':code')
@@ -19,7 +18,10 @@ export class RoomController {
   }
 
   @Post(':code/join')
-  async joinRoom(@Param('code') code: string, @Body() pseudo: JoinRoomDto) {
-    return await this.roomService.joinRoom(code, pseudo);
+  async joinRoom(
+    @Param('code') code: string,
+    @Body() pseudo: JoinRoomDto,
+  ): Promise<{ code: string }> {
+    return { code: await this.roomService.joinRoom(code, pseudo) };
   }
 }

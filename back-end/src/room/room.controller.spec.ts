@@ -80,14 +80,12 @@ describe('RoomController', () => {
     const roomCode = '5F54C957AB807EBE';
     const body = { pseudo: 'Bob' };
 
-    it('should add the player to the room and return it', async () => {
-      const mockPlayer = { id: 'player-1', pseudo: 'Bob', roomId: 'room-1' };
-
-      roomServiceMock.joinRoom.mockResolvedValue(mockPlayer);
+    it('should add the player to the room and return the room code', async () => {
+      roomServiceMock.joinRoom.mockResolvedValue(roomCode);
 
       const result = await controller.joinRoom(roomCode, body);
 
-      expect(result).toEqual(mockPlayer);
+      expect(result).toEqual({ code: roomCode });
       expect(roomServiceMock.joinRoom).toHaveBeenCalledWith(roomCode, body);
     });
 

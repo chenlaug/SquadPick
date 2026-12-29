@@ -108,18 +108,22 @@ describe('RoomService', () => {
   });
 
   describe('joinRoom', () => {
-    it('should add the player when there is a free slot', async () => {
+    it('should add the player and return the room code when there is a free slot', async () => {
       const mockPlayer = { id: 'player-2', pseudo: 'Bob', roomId: 'room-1' };
       prismaMock.room.findUnique.mockResolvedValue({
         id: 'room-1',
+        code: '5F54C957AB807EBE',
         playerCount: 2,
         player: [{ id: 'player-1', pseudo: 'Alice', roomId: 'room-1' }],
       });
       prismaMock.player.create.mockResolvedValue(mockPlayer);
 
-      const result = await service.joinRoom('ABC', { pseudo: 'Bob' });
+      const result = await service.joinRoom('5f54c957ab807ebe', {
+        pseudo: 'Bob',
+      });
 
-      expect(result).toEqual(mockPlayer);
+      // The stored code is returned, not the one typed by the player
+      expect(result).toBe('5F54C957AB807EBE');
       expect(prismaMock.player.create).toHaveBeenCalledWith({
         data: { pseudo: 'Bob', roomId: 'room-1' },
       });
@@ -136,6 +140,31 @@ describe('RoomService', () => {
         service.joinRoom('ABC', { pseudo: 'Bob' }),
       ).rejects.toThrow(ConflictException);
       expect(prismaMock.player.create).not.toHaveBeenCalled();
+    });
+
+    it('should throw a NotFoundException if the room does not exist', async () => {
+      prismaMock.room.findUnique.mockResolvedValue(null);
+
+      await expect(
+        service.joinRoom('UNKNOWN', { pseudo: 'Bob' }),
+      ).rejects.toThrow(NotFoundException);
+      expect(prismaMock.player.create).not.toHaveBeenCalled();
+    });
+
+    it('should throw an error if player creation fails', async () => {
+      prismaMock.room.findUnique.mockResolvedValue({
+        id: 'room-1',
+        code: '5F54C957AB807EBE',
+        playerCount: 2,
+        player: [],
+      });
+      prismaMock.player.create.mockRejectedValue(
+        new Error('Failed to create player'),
+      );
+
+      await expect(
+        service.joinRoom('5F54C957AB807EBE', { pseudo: 'Bob' }),
+      ).rejects.toThrow('Failed to create player');
     });
   });
 });
