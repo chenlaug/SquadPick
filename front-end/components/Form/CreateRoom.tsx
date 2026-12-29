@@ -25,12 +25,12 @@ import {
   setErrors,
   useForm,
 } from "@formisch/react";
-import { type ReactNode } from "react";
 import * as v from "valibot";
 
 import { Button } from "@/components/ui/button";
 import type { SubmitHandler } from "@formisch/react";
 import { useRouter } from "next/navigation";
+import { FormRowProps } from "./type/form";
 
 const platformItems = [
   { value: Platform.PC, label: "PC" },
@@ -66,13 +66,6 @@ const createRoomSchema = v.object({
     ),
   ),
 });
-
-type FormRowProps = {
-  id: string;
-  label: string;
-  errors: readonly string[] | null;
-  children: ReactNode;
-};
 
 function FormRow({ id, label, errors, children }: FormRowProps) {
   return (
