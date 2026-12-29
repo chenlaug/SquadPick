@@ -1,7 +1,8 @@
 import fetcher from "@/lib/Api/fetch";
-import type { CreatedRoom, CreateRoomBody } from "@/lib/types/Room";
+import type { CreateRoomDTO } from "@/lib/DTO/roomDTO";
+import { CreatedRoom } from "@/lib/types/Room";
 
-const postRoom = (body: CreateRoomBody): Promise<CreatedRoom> =>
+const postRoom = (body: CreateRoomDTO): Promise<CreatedRoom> =>
   fetcher<CreatedRoom>("room", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
