@@ -1,12 +1,16 @@
 import fetcher, { HttpError } from "@/lib/Api/fetch";
 
-const joinRoom = async (code: string, pseudo: string) => {
+const joinRoom = async (
+  code: string,
+  pseudo: string,
+): Promise<string | null> => {
   try {
-    return await fetcher(`room/${code}/join`, {
+    const reponse = await fetcher<{ code: string }>(`room/${code}/join`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pseudo }),
     });
+    return reponse.code;
   } catch (error) {
     if (error instanceof HttpError && error.status === 404) return null;
     throw error;
