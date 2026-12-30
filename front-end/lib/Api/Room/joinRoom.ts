@@ -1,4 +1,4 @@
-import fetcher, { HttpError } from "@/lib/Api/fetch";
+import fetcher from "@/lib/Api/fetch";
 
 const joinRoom = async (
   code: string,
@@ -12,7 +12,6 @@ const joinRoom = async (
     });
     return reponse.code;
   } catch (error) {
-    if (error instanceof HttpError && error.status === 404) return null;
     throw error;
   }
 };
