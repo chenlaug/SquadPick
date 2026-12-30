@@ -52,7 +52,11 @@ describe("fetcher", () => {
     mockFetch(new Response(null, { status }));
     const fetcher = await loadFetcher();
 
-    await expect(fetcher("games")).rejects.toThrow(`Erreur HTTP : ${status}`);
+    await expect(fetcher("games")).rejects.toMatchObject({
+      name: "HttpError",
+      message: `Erreur HTTP : ${status}`,
+      status,
+    });
   });
 
   it("propage les erreurs réseau", async () => {

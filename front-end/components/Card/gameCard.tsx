@@ -1,4 +1,4 @@
-import Game from "@/lib/types/Game";
+import type { Game } from "@/lib/types/Game";
 import Image from "next/image";
 
 export default function GameCard({ game }: { game: Game }) {
