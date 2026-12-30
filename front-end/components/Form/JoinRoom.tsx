@@ -58,13 +58,11 @@ export default function JoinRoom() {
   const handleSubmit: SubmitHandler<typeof joinRoomSchema> = async (info) => {
     try {
       const code = await joinRoom(info.codeRoom, info.pseudo);
-      console.log(code);
-
       router.push(`/room/${code}`);
     } catch (error) {
       console.error("Erreur dans JoinRoom :", error);
       setErrors(joinRoomForm, {
-        errors: ["ou couldn't join the room. Please try again."],
+        errors: ["You couldn't join the room. Please try again."],
       });
     }
   };
@@ -102,7 +100,6 @@ export default function JoinRoom() {
                 value={field.input}
                 aria-invalid={field.errors !== null}
                 type="text"
-                min={0}
                 placeholder="Pseudo"
               />
             </FormRow>
