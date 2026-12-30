@@ -64,7 +64,7 @@ describe("JoinRoom", () => {
     expect(push).not.toHaveBeenCalled();
   });
 
-  it("affiche une erreur sans rediriger si l'API échoue", async () => {
+  it("affiche une erreur sans rediriger si la room est pleine", async () => {
     vi.mocked(joinRoom).mockRejectedValue(new Error("Erreur HTTP : 409"));
 
     submitForm(code, "Bob");
@@ -74,7 +74,7 @@ describe("JoinRoom", () => {
   });
 
   it("affiche une erreur sans rediriger si la room n'existe pas", async () => {
-    vi.mocked(joinRoom).mockResolvedValue(null);
+    vi.mocked(joinRoom).mockRejectedValue(new Error("Erreur HTTP : 404"));
 
     submitForm(code, "Bob");
 

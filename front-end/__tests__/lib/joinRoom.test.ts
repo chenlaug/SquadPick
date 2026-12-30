@@ -24,10 +24,12 @@ describe("joinRoom", () => {
     });
   });
 
-  it("retourne null si la room n'existe pas", async () => {
+  it("propage l'erreur si la room n'existe pas", async () => {
     mockFetch(new Response(null, { status: 404 }));
 
-    await expect(joinRoom("UNKNOWN", "Bob")).resolves.toBeNull();
+    await expect(joinRoom("UNKNOWN", "Bob")).rejects.toThrow(
+      "Erreur HTTP : 404",
+    );
   });
 
   it("propage l'erreur si la room est pleine", async () => {
